@@ -299,7 +299,7 @@ class OpenMicroStageInterface:
         for axis_idx in axis_list:
             if 0 > axis_idx >= len(axis_chars):
                 raise ValueError('Axis index out of range')
-            cmd += ' '+axis_chars[axis_idx]
+            cmd += ' '+axis_chars[axis_idx]+'45'
 
         res, msg = self.serial.send_command(cmd + "\n", 10)
         return res
